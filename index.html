@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arvixel Agent – a bring-your-own-key AI agent for Windows</title>
+<meta name="description" content="Arvixel Agent is a Windows desktop AI agent. Bring your own API key, work in your own project folders, and approve every file change before it happens. Public Beta.">
+<meta name="theme-color" content="#0b0b0d">
+<meta property="og:title" content="Arvixel Agent">
+<meta property="og:description" content="A bring-your-own-key AI agent for Windows. You approve every change. Public Beta.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/logo-white.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><img src="assets/logo-white.png" alt="" onerror="this.style.display='none'">Arvixel Agent</a>
+    <button class="menu-btn" aria-label="Menu">Menu</button>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#safety">Safety</a>
+      <a href="docs.html">Docs</a>
+      <a href="https://discord.gg/HaYA2v7Pfn" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/abdullahbajwa90/arvixel-agent-releases" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn primary sm" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <img class="pin" src="assets/logo-white.png" alt="Arvixel Agent logo" onerror="this.style.display='none'">
+    <div class="badge"><i></i> Public Beta · Windows</div>
+    <h1>An AI agent that works<br>in your folders, <span class="grad">with your keys.</span></h1>
+    <p class="lead">Arvixel Agent is a Windows desktop app. Connect your own API key, point it at a project folder, and let it read, create and edit files. Every file write shows a diff and waits for your approval.</p>
+    <div class="cta">
+      <a class="btn primary" href="#download">Download for Windows</a>
+      <a class="btn" href="docs.html">Read the docs</a>
+    </div>
+    <div class="meta">Version 0.1.0 Beta · Tested on Windows 10 (x64) · Windows 11 not tested yet</div>
+    <div class="shot"><img data-optional src="assets/shot-chat.png" alt="Arvixel Agent chat window"></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">What it does</div>
+      <h2>Simple on the surface. Strict where it matters.</h2>
+      <p>You choose the model, you hold the key, and you decide what the agent is allowed to touch.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card rv"><div class="ic">01</div><h3>Bring your own key</h3><p>Use your own account with OpenAI, Anthropic, Gemini, OpenRouter, Groq and more. Keys are kept in Windows Credential Manager.</p></div>
+      <div class="card rv d1"><div class="ic">02</div><h3>Project folders</h3><p>Work inside a folder you pick. File tools are scoped to that project, and sensitive paths such as <code>.env</code> are blocked.</p></div>
+      <div class="card rv d2"><div class="ic">03</div><h3>Diff and approve</h3><p>Creating, overwriting or editing a file shows a diff first. Nothing is written until you allow it, even in Full access.</p></div>
+      <div class="card rv"><div class="ic">04</div><h3>Work and Plan modes</h3><p>Plan mode lets the model think a task through without editing files. Switch to Work mode when you want it to act.</p></div>
+      <div class="card rv d1"><div class="ic">05</div><h3>Compare mode</h3><p>Pair two models in one chat: an Architect that does the work and a Sentinel that reviews the answer.</p></div>
+      <div class="card rv d2"><div class="ic">06</div><h3>Attachments</h3><p>Attach images and text files. If your model can't see images, read text from them with Windows OCR or describe them with a vision model.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="eyebrow">Real tools, no mystery</div>
+      <h2>Seven tools. That's the whole list.</h2>
+      <p>The agent can only act through these tools, with at most five actions per request. Nothing else is hidden behind the scenes.</p>
+      <div class="tools">
+        <span>open_target</span><span>fetch_url</span><span>read_file</span><span>create_file</span><span>overwrite_file</span><span>edit_file</span><span>run_command</span>
+      </div>
+    </div>
+    <div class="split-img rv d1"><img data-optional src="assets/shot-created.png" alt="A file created by the agent with a View changes button"></div>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Safety</div>
+      <h2>Protection lives in the app, not in the prompt.</h2>
+      <p>The checks below are enforced by the Rust host of the app, so they don't depend on the model behaving.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card rv"><h3>Approval for every file write</h3><p>A diff is shown and you allow or deny it. Approval cards expire after 180 seconds.</p></div>
+      <div class="card rv d1"><h3>Commands always ask</h3><p><code>run_command</code> always asks first, has a 60 second timeout and a 32,000 byte output cap.</p></div>
+      <div class="card rv"><h3>Scoped and filtered</h3><p>File tools stay inside the project folder. Sensitive paths such as <code>.env</code> are blocked.</p></div>
+      <div class="card rv d1"><h3>Private network blocked</h3><p><code>fetch_url</code> blocks private addresses like 127.0.0.1 and 192.168.x.x, and does not follow redirects.</p></div>
+    </div>
+    <div class="note rv" style="margin-top:22px"><b>Be clear about the limits.</b> The command deny-list is not an operating system sandbox. Approved commands run with the permissions of your Windows account, so read each command before you allow it.</div>
+  </div>
+</section>
+
+<section id="providers">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Providers</div>
+      <h2>Use the model you already pay for.</h2>
+      <p>Pick a provider, add your key, press Save &amp; Test. Keys are verified before they are saved.</p>
+    </div>
+    <div class="chips rv">
+      <span>OpenAI</span><span>Anthropic</span><span>Gemini</span><span>OpenRouter</span><span>Groq</span><span>Together</span><span>Fireworks</span><span>DeepSeek</span><span>Mistral</span><span>Cerebras</span><span>Custom OpenAI-compatible (HTTPS)</span><span>freellmapi*</span>
+    </div>
+    <p style="margin-top:18px;font-size:.92rem">*freellmapi is a third-party local service by another developer. It is not part of Arvixel Agent and runs on your own PC (127.0.0.1:31415).</p>
+    <div class="note rv"><b>Model quality matters.</b> Paid keys give the best results. In our testing, gpt-oss-120b on Groq created files reliably, while free or very small models often failed at file edits, printed raw code or tool markup, or answered identity questions wrongly. Free-key rate limits are set by the provider.</div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap" style="max-width:820px">
+    <div class="dl rv">
+      <img src="assets/logo-white.png" alt="" style="width:56px;margin:0 auto 14px" onerror="this.style.display='none'">
+      <h2>Download Arvixel Agent</h2>
+      <p>Version 0.1.0 · Public Beta · Windows 10 (x64) tested</p>
+      <div class="cta" style="margin-top:22px">
+        <a class="btn primary" data-dl="setup" href="#">Installer (.exe)</a>
+        <a class="btn" data-dl="msi" href="#">MSI package</a>
+      </div>
+      <div class="files">
+        <div class="f"><b>Arvixel Agent_0.1.0_x64-setup.exe</b> · 5,251,913 bytes
+          <div class="hash">SHA256 E9C2AA23FBC9C44B4FA68DA746721C241EA72027829987FD9DEB3A108C31688A</div></div>
+        <div class="f"><b>Arvixel Agent_0.1.0_x64_en-US.msi</b> · 7,491,584 bytes
+          <div class="hash">SHA256 8BB8A5BC6B3D9EC2EA92928BE9D2F059D0FE6EF16D7BE3294BCFFDB987F72B2E</div></div>
+      </div>
+      <p style="margin-top:20px;font-size:.92rem">Verify your download in PowerShell: <code>Get-FileHash .\&lt;file&gt; -Algorithm SHA256</code>. The result must match the hash above.</p>
+      <p style="font-size:.92rem;margin-bottom:0">Windows SmartScreen may show a warning for a new app. If it does, choose <b style="color:var(--text)">More info</b>, then <b style="color:var(--text)">Run anyway</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:820px">
+    <div class="sec-head rv"><div class="eyebrow">FAQ</div><h2>Questions people ask</h2></div>
+    <details class="rv"><summary>Is it free?</summary><p>The app itself is free to download in this Beta. You pay your AI provider for API usage on your own key, unless you use a free tier with its limits.</p></details>
+    <details class="rv"><summary>Where are my keys stored?</summary><p>In Windows Credential Manager, not in the app's files. Chat history is stored encrypted on your PC (AES-256-GCM).</p></details>
+    <details class="rv"><summary>Can it delete or change my files without asking?</summary><p>File writes always show a diff and need your approval. Commands always ask before running.</p></details>
+    <details class="rv"><summary>Does it work on Windows 11, macOS or Linux?</summary><p>It is tested on Windows 10 (x64). Windows 11 is not tested yet. There is no macOS or Linux version.</p></details>
+    <details class="rv"><summary>Is the source code public?</summary><p>No. The source code is private. Downloads and release notes live in the public releases repository on GitHub.</p></details>
+    <details class="rv"><summary>I found a bug. What now?</summary><p>Tell us on <a href="https://discord.gg/HaYA2v7Pfn" style="color:var(--acc)">Discord</a> in the bug reports forum, or email <a href="mailto:abdullahbajwaofficial1@gmail.com" style="color:var(--acc)">abdullahbajwaofficial1@gmail.com</a>. Please never post API keys.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="brand" style="margin-bottom:10px"><img src="assets/logo-white.png" alt="" onerror="this.style.display='none'">Arvixel Agent</div>
+      <div>Copyright (c) 2026 Abdullah Bajwa. All rights reserved.</div>
+      <div style="margin-top:6px">Beta software. Provided as is.</div>
+    </div>
+    <nav>
+      <a href="docs.html">Docs</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://discord.gg/HaYA2v7Pfn" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/abdullahbajwa90/arvixel-agent-releases" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:abdullahbajwaofficial1@gmail.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

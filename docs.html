@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs – Arvixel Agent</title>
+<meta name="description" content="Documentation for Arvixel Agent 0.1.0 Beta: setup, modes, tools, limits and safety.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="assets/logo-white.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav scrolled">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><img src="assets/logo-white.png" alt="" onerror="this.style.display='none'">Arvixel Agent</a>
+    <button class="menu-btn" aria-label="Menu">Menu</button>
+    <nav class="links">
+      <a href="index.html#features">Features</a>
+      <a href="docs.html">Docs</a>
+      <a href="https://discord.gg/HaYA2v7Pfn" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/abdullahbajwa90/arvixel-agent-releases" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn primary sm" href="index.html#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+<div class="wrap doc">
+  <aside class="toc">
+    <a href="#start">Getting started</a>
+    <a href="#keys">Providers and keys</a>
+    <a href="#projects">Projects</a>
+    <a href="#modes">Modes and settings</a>
+    <a href="#tools">Tools</a>
+    <a href="#attach">Attachments</a>
+    <a href="#safety">Safety</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#limits">Known limitations</a>
+    <a href="#quality">Model quality</a>
+  </aside>
+
+  <article class="prose">
+    <h1 style="font-size:2.6rem">Documentation</h1>
+    <p class="upd">Arvixel Agent 0.1.0 Beta · Windows 10 (x64) tested · Windows 11 not tested yet</p>
+
+    <h2 id="start">Getting started</h2>
+    <ul>
+      <li>Download the installer from the <a href="index.html#download" style="color:var(--acc)">download section</a> and verify its SHA256 hash with <code>Get-FileHash</code>.</li>
+      <li>Run the installer. If Windows SmartScreen warns you, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>Open <b>Settings → Providers &amp; Keys</b>, add a key for a provider and press <b>Save &amp; Test</b>.</li>
+      <li>Add a project folder, start a chat in it and describe a task.</li>
+    </ul>
+
+    <h2 id="keys">Providers and keys</h2>
+    <p>Supported providers: OpenAI, Anthropic, Gemini, OpenRouter, Groq, Together, Fireworks, DeepSeek, Mistral, Cerebras, freellmapi and any custom OpenAI-compatible HTTPS endpoint.</p>
+    <ul>
+      <li>Keys are verified with the provider before they are saved and are stored in Windows Credential Manager, not in app files.</li>
+      <li><b>freellmapi</b> is a third-party local service by another developer. It is not part of Arvixel Agent and runs on your PC at 127.0.0.1:31415.</li>
+      <li>Free keys have rate limits set by the provider. For heavy work, a paid key gives the best results.</li>
+    </ul>
+
+    <h2 id="projects">Projects</h2>
+    <p>A project is a folder you choose. File tools work inside that folder only. Chats can be started inside a project, and the app shows the active project at the bottom of the chat.</p>
+
+    <h2 id="modes">Modes and settings</h2>
+    <table>
+      <tr><th>Setting</th><th>Options</th></tr>
+      <tr><td>Permission</td><td>Ask, Approve for me, Full access. File writes still show a diff and need approval in every option. <code>run_command</code> always asks.</td></tr>
+      <tr><td>Work / Plan</td><td>Work lets the agent act. Plan lets it think a task through without editing files.</td></tr>
+      <tr><td>Action mode</td><td>auto, native, text, off. Native tool mode is currently available for OpenRouter only.</td></tr>
+      <tr><td>Effort</td><td>auto, minimal, low, medium, high, xhigh, max.</td></tr>
+      <tr><td>Compare mode</td><td>An Architect model does the work and a Sentinel model reviews the final answer.</td></tr>
+      <tr><td>Slash commands</td><td><code>/new</code>, <code>/rename</code>, <code>/plan</code></td></tr>
+      <tr><td>Model picker</td><td>Type <code>@</code> in the message box to choose models.</td></tr>
+    </table>
+
+    <h2 id="tools">Tools</h2>
+    <p>The agent has exactly seven tools and can run at most five actions per request.</p>
+    <table>
+      <tr><th>Tool</th><th>What it does and its limits</th></tr>
+      <tr><td><code>open_target</code></td><td>Opens a target on your PC.</td></tr>
+      <tr><td><code>fetch_url</code></td><td>Reads a web page. 7 s connect and 18 s total timeout, 1 MB download, 12,000 characters returned. Private addresses are blocked and redirects are not followed. It cannot render JavaScript pages.</td></tr>
+      <tr><td><code>read_file</code></td><td>Reads a file up to 1 MB and returns up to 7,800 characters.</td></tr>
+      <tr><td><code>create_file</code></td><td>Creates a file up to 1 MB after you approve the diff.</td></tr>
+      <tr><td><code>overwrite_file</code></td><td>Replaces a file up to 1 MB after you approve the diff.</td></tr>
+      <tr><td><code>edit_file</code></td><td>Applies 1 to 64 patches, each of which must match exactly once. Up to 1 MB.</td></tr>
+      <tr><td><code>run_command</code></td><td>Runs a command through <code>cmd.exe</code> after you approve it. 60 second timeout and 32,000 byte output cap.</td></tr>
+    </table>
+    <p>Approval cards expire after 180 seconds.</p>
+
+    <h2 id="attach">Attachments</h2>
+    <ul>
+      <li>Up to 5 attachments per message.</li>
+      <li>Images: .png, .jpg, .jpeg, .webp, up to 5 MiB each. Images are resized to 1,568 px.</li>
+      <li>Text files: up to 256 KiB each and 512 KiB combined.</li>
+      <li>The Free plan usage cap is 10 images and 20 text files per rolling 8 hours.</li>
+      <li>If the selected model cannot see images, choose <b>Read text</b> (Windows OCR) or <b>Describe with</b> a vision model before sending. Windows OCR needs the matching language pack.</li>
+    </ul>
+
+    <h2 id="safety">Safety</h2>
+    <ul>
+      <li>Every file write shows a diff and needs your approval, even in Full access.</li>
+      <li>Commands always ask. A deny-list blocks dangerous commands such as <code>del</code>.</li>
+      <li>File tools are limited to the project folder. <code>.env</code> and other sensitive paths are blocked.</li>
+      <li>These checks run in the Rust host of the app, not in the model prompt.</li>
+    </ul>
+    <p><b style="color:var(--text)">Important:</b> the deny-list is not an operating system sandbox. Approved commands run with the permissions of your Windows account.</p>
+
+    <h2 id="privacy">Privacy</h2>
+    <ul>
+      <li>Your prompts, attachments and file contents that the agent reads are sent to the provider you selected. Each provider has its own policy.</li>
+      <li>Chat history is stored on your PC and encrypted with AES-256-GCM. A history export is plaintext.</li>
+      <li>Secret detection is best-effort. Do not paste keys or passwords into chats.</li>
+    </ul>
+    <p>See the full <a href="privacy.html" style="color:var(--acc)">Privacy Policy</a>.</p>
+
+    <h2 id="limits">Known limitations</h2>
+    <ul>
+      <li>Compare mode: the Architect makes the edits. The Sentinel only reviews the final reply and cannot read files or run tools. Compare mode sends two requests.</li>
+      <li>Actions have an 8,192 token output cap, so very long files can fail.</li>
+      <li><code>fetch_url</code> cannot render JavaScript pages.</li>
+      <li>Groq may occasionally return <code>tool_use_failed</code>. The app retries once.</li>
+      <li>Free or very small models may fail at file edits.</li>
+      <li>Only Windows 10 (x64) has been tested.</li>
+    </ul>
+
+    <h2 id="quality">Model quality</h2>
+    <p>In our testing, gpt-oss-120b on Groq created files reliably. Free or small models, such as Gemini Flash Lite, the freellmapi "auto" router and free OpenRouter models like Nemotron, often failed at file edits, printed raw code or tool markup, or answered identity questions wrongly. Paid keys give the best results. Results depend on your provider and model.</p>
+
+    <h2>Need help?</h2>
+    <p>Join the <a href="https://discord.gg/HaYA2v7Pfn" style="color:var(--acc)">Discord</a> or email <a href="mailto:abdullahbajwaofficial1@gmail.com" style="color:var(--acc)">abdullahbajwaofficial1@gmail.com</a>.</p>
+  </article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>Copyright (c) 2026 Abdullah Bajwa. All rights reserved.</div>
+    <nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://discord.gg/HaYA2v7Pfn" target="_blank" rel="noopener">Discord</a></nav>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
